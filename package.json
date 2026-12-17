@@ -1,0 +1,17 @@
+{
+  "name": "caelum-ide",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js"
+  },
+  "devDependencies": {
+    "diff": "9.0.0",
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "marked": "18.4.2",
+    "@resvg/resvg-js": "2.6.2",
+    "resedit": "3.1.1"
+  }
+}

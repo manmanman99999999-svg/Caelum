@@ -1,0 +1,188 @@
+{
+  "name": "caelum",
+  "displayName": "Caelum IDE",
+  "publisher": "caelum",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./main.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:caelum.dashboard"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited"
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "caelum.home",
+        "title": "任务中心",
+        "category": "Caelum",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "caelum.chat",
+        "title": "打开开发助手",
+        "category": "Caelum",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "caelum.connect",
+        "title": "连接模型",
+        "category": "Caelum"
+      },
+      {
+        "command": "caelum.capture",
+        "title": "示范桌面技能",
+        "category": "Caelum"
+      },
+      {
+        "command": "caelum.ask",
+        "title": "解释选中代码",
+        "category": "Caelum"
+      },
+      {
+        "command": "caelum.preview",
+        "title": "打开网页预览",
+        "category": "Caelum"
+      },
+      {
+        "command": "caelum.inline",
+        "title": "行内编辑",
+        "category": "Caelum"
+      },
+      {
+        "command": "caelum.attachSelection",
+        "title": "加入对话",
+        "category": "Caelum"
+      },
+      {
+        "command": "caelum.start",
+        "title": "打开起始页",
+        "category": "Caelum"
+      },
+      {
+        "command": "caelum.newChat",
+        "title": "新对话",
+        "category": "Caelum",
+        "icon": "$(add)"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "caelumPanel",
+          "title": "Caelum",
+          "icon": "mark.svg"
+        }
+      ],
+      "activitybar": [
+        {
+          "id": "caelumTasks",
+          "title": "Caelum 任务",
+          "icon": "mark.svg"
+        }
+      ]
+    },
+    "views": {
+      "caelumPanel": [
+        {
+          "type": "webview",
+          "id": "caelum.assistant",
+          "name": "Caelum"
+        }
+      ],
+      "caelumTasks": [
+        {
+          "id": "caelum.timeline",
+          "name": "Caelum 任务"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "caelum.home",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h"
+      },
+      {
+        "command": "caelum.chat",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i"
+      },
+      {
+        "command": "caelum.inline",
+        "key": "ctrl+i",
+        "mac": "cmd+i",
+        "when": "editorTextFocus && !editorReadonly && resourceScheme == file"
+      },
+      {
+        "command": "caelum.attachSelection",
+        "key": "ctrl+l",
+        "mac": "cmd+l",
+        "when": "editorTextFocus && editorHasSelection && resourceScheme == file"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "caelum.ask",
+          "when": "editorHasSelection",
+          "group": "navigation@2"
+        },
+        {
+          "command": "caelum.inline",
+          "when": "editorHasSelection && resourceScheme == file",
+          "group": "navigation@3"
+        },
+        {
+          "command": "caelum.attachSelection",
+          "when": "editorHasSelection && resourceScheme == file",
+          "group": "navigation@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "caelum.preview",
+          "when": "resourceLangId == html"
+        },
+        {
+          "command": "caelum.chat",
+          "when": "resourceScheme == file",
+          "group": "navigation@10"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "caelum.newChat",
+          "when": "view == caelum.timeline",
+          "group": "navigation@1"
+        },
+        {
+          "command": "caelum.home",
+          "when": "view == caelum.timeline",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "workbench.colorTheme": "Default Dark Modern",
+      "workbench.startupEditor": "none",
+      "workbench.tree.indent": 10,
+      "editor.fontSize": 14,
+      "editor.minimap.enabled": true,
+      "workbench.secondarySideBar.defaultVisibility": "visible",
+      "workbench.editor.showTabs": "multiple"
+    },
+    "viewsWelcome": [
+      {
+        "view": "caelum.timeline",
+        "contents": "当前项目还没有任务。\n[新建任务](command:caelum.newChat)\n[打开任务中心](command:caelum.home)"
+      }
+    ]
+  }
+}

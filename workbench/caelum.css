@@ -1,0 +1,167 @@
+.monaco-editor .caelum-selection,
+.monaco-editor .caelum-edit {
+  color: var(--vscode-foreground);
+  background: var(--vscode-editorWidget-background);
+  border: 1px solid var(--vscode-editorWidget-border, #454545);
+  border-radius: 3px;
+  font: 13px/1.5 var(--vscode-font-family);
+}
+.monaco-editor .caelum-selection {
+  width: max-content;
+  white-space: nowrap;
+  padding: 2px;
+  transform: translateY(-4px);
+  box-shadow: 0 2px 6px #0004;
+}
+.monaco-editor .caelum-selection button {
+  display: inline-flex !important;
+  white-space: nowrap;
+  width: auto;
+}
+.monaco-editor .caelum-edit-zone {
+  z-index: 6;
+  pointer-events: auto;
+  overflow: visible;
+}
+.monaco-editor .caelum-edit {
+  margin: 6px 0 6px 2px;
+  box-sizing: border-box;
+  display: grid;
+  gap: 5px;
+  padding: 7px 10px;
+  border-left: 2px solid var(--vscode-button-background);
+}
+.monaco-editor .caelum-edit-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.monaco-editor .caelum-edit-line > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--vscode-descriptionForeground);
+  font-size: 12px;
+}
+.monaco-editor .caelum-edit-line > div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.monaco-editor .caelum-edit-line > .codicon {
+  flex: none;
+  color: var(--vscode-button-background);
+}
+.monaco-editor .caelum-edit input {
+  background: none;
+  color: inherit;
+  outline: none !important;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  font: 14px/24px var(--vscode-font-family);
+}
+.monaco-editor .caelum-edit button,
+.monaco-editor .caelum-selection button {
+  border: 0;
+  color: inherit;
+  padding: 3px 8px;
+  cursor: pointer;
+  background: none;
+  border-radius: 2px;
+  font: 12px/18px var(--vscode-font-family);
+}
+.monaco-editor .caelum-edit button:hover,
+.monaco-editor .caelum-selection button:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+.monaco-editor .caelum-edit .caelum-primary {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+.monaco-editor .caelum-edit .caelum-primary:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+.monaco-editor .caelum-edit pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 210px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 13px/20px var(--monaco-monospace-font);
+}
+.monaco-editor .caelum-edit pre:empty {
+  display: none;
+}
+.monaco-editor .caelum-edit pre div {
+  padding: 4px 8px;
+}
+.monaco-editor .caelum-edit pre .added {
+  background: var(--vscode-diffEditor-insertedTextBackground, #31855644);
+}
+.monaco-editor .caelum-edit pre .deleted {
+  background: var(--vscode-diffEditor-removedTextBackground, #aa333344);
+}
+.monaco-editor .caelum-target {
+  background: var(--vscode-editor-inactiveSelectionBackground);
+}
+.monaco-editor .caelum-removed-line {
+  background: var(--vscode-diffEditor-removedTextBackground, #a7474544);
+}
+.monaco-editor .caelum-removed-gutter {
+  border-left: 3px solid var(--vscode-editorGutter-deletedBackground, #d67a73);
+  margin-left: 3px;
+}
+.monaco-editor .caelum-edit.caelum-review {
+  gap: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--vscode-editor-background);
+}
+.monaco-editor .caelum-review pre .added {
+  padding: 0;
+  margin: 0;
+  box-shadow: inset 2px 0 #72a777;
+  color: var(--vscode-editor-foreground);
+}
+.monaco-editor .caelum-review .caelum-edit-line {
+  justify-content: flex-start;
+  min-height: 28px;
+  background: var(--vscode-editorWidget-background);
+  border-bottom: 1px solid var(--vscode-editorWidget-border, #444);
+  padding: 1px 4px;
+  gap: 8px;
+}
+.monaco-editor .caelum-review .caelum-edit-line > div:last-child {
+  margin-left: auto;
+}
+.monaco-editor .caelum-counter {
+  font: 12px/20px var(--monaco-monospace-font);
+  color: var(--vscode-textLink-foreground);
+  margin: 0 6px;
+}
+.monaco-editor .caelum-review button.codicon {
+  font: 16px/16px codicon;
+  padding: 3px;
+  display: inline-flex;
+}
+.monaco-workbench .part.titlebar > .titlebar-container .window-appicon {
+  background-image: url('caelum.svg') !important;
+  background-size: 19px !important;
+  background-position: center !important;
+}
+.monaco-workbench .part.titlebar .window-appicon::before {
+  display: none;
+}
+.monaco-workbench .part.titlebar .command-center .action-item.command-center-center {
+  border-radius: 5px;
+}

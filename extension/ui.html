@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src $CSP; script-src $CSP; font-src $CSP; img-src $CSP;"
+    />
+    <link rel="stylesheet" href="$ICONS" />
+    <link rel="stylesheet" href="$CSS" />
+    <title>Caelum</title>
+  </head>
+  <body class="$SIZE">
+    <main id="landing">
+      <div id="start">
+        <header class="brandLine">
+          <h1 class="wordmark"><img src="$LOGO" alt="" />Caelum</h1>
+          <span class="version">0.1</span>
+          <div class="grow"></div>
+          <button id="boardLink" title="任务中心 (Ctrl+Alt+H)">
+            <i class="i i-list-tree"></i>任务中心<i class="i i-chevron-right"></i>
+          </button>
+        </header>
+        <div class="columns">
+          <section>
+            <h2>开始</h2>
+            <button data-action="newFile">
+              <i class="i i-new-file"></i><span>新建文件</span><kbd>Ctrl+N</kbd>
+            </button>
+            <button data-action="open">
+              <i class="i i-folder-opened"></i><span>打开文件夹…</span><kbd>Ctrl+K O</kbd>
+            </button>
+            <button data-action="clone"><i class="i i-repo-clone"></i><span>克隆 Git 仓库…</span></button>
+            <button data-action="recent">
+              <i class="i i-history"></i><span>打开最近的项目…</span><kbd>Ctrl+R</kbd>
+            </button>
+          </section>
+          <section>
+            <h2 id="recentTitle"></h2>
+            <div id="recent"></div>
+          </section>
+        </div>
+        <section class="flowSection">
+          <header>
+            <h2 id="routeTitle">任务轨迹</h2>
+            <div class="grow"></div>
+            <div id="modesPreview" class="tabs" aria-label="预览工作模式">
+              <button data-preview="Agent" class="selected">Agent</button
+              ><button data-preview="Plan">Plan</button><button data-preview="Ask">Ask</button>
+            </div>
+          </header>
+          <div id="route"></div>
+          <div id="routeHint">
+            <span id="routeNote"></span
+            ><button id="useMode"><span>新建任务</span><i class="i i-arrow-right"></i></button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <main id="board" hidden>
+      <div class="boardWrap">
+        <header class="boardTitle">
+          <button id="backHome" class="icon" title="返回起始页" aria-label="返回起始页">
+            <i class="i i-chevron-right"></i>
+          </button>
+          <h1>任务中心</h1>
+          <div class="grow"></div>
+          <button class="solid" data-action="newChat"><i class="i i-add"></i>新建任务</button>
+        </header>
+        <div class="row boardFilters">
+          <div class="tabs">
+            <button data-tab="all" class="selected">全部 <span id="total"></span></button
+            ><button data-tab="running">运行中 <span id="count"></span></button
+            ><button data-tab="review">待处理 <span id="pending"></span></button>
+          </div>
+          <div class="grow"></div>
+          <div class="filterBox">
+            <i class="i i-search"></i
+            ><input id="filter" type="search" aria-label="搜索任务" placeholder="搜索任务或文件" />
+          </div>
+        </div>
+        <div id="list"></div>
+      </div>
+    </main>
+    <div id="agent">
+      <header id="bar">
+        <div class="tabs">
+          <button data-pane="chat" class="selected">对话</button>
+          <button data-pane="changes">改动<span id="changeCount"></span></button>
+          <button data-pane="context">上下文</button>
+        </div>
+        <div class="grow"></div>
+        <button class="icon" id="clear" aria-label="新对话" title="新对话"><i class="i i-add"></i></button>
+        <button class="icon" id="history" aria-label="历史记录" title="历史记录">
+          <i class="i i-history"></i>
+        </button>
+        <button class="icon" id="more" aria-label="更多工具" title="更多工具">
+          <i class="i i-ellipsis"></i>
+        </button>
+      </header>
+      <button id="historyTitle" title="对话历史" hidden>
+        <i class="i i-comment"></i><span id="title">新对话</span><i class="i i-chevron-down"></i>
+      </button>
+      <main id="chat"><div id="flow"></div></main>
+      <main id="changes" class="sideContent" hidden></main>
+      <main id="context" class="sideContent" hidden></main>
+      <div id="dock">
+        <div id="queue"></div>
+        <div id="composer">
+          <div id="tags"></div>
+          <textarea
+            id="prompt"
+            aria-label="任务内容"
+            rows="3"
+            placeholder="描述任务，@ 引用文件，/ 使用技能"
+          ></textarea>
+          <div class="row toolbar">
+            <button class="icon" id="add" title="添加上下文" aria-label="添加上下文">
+              <i class="i i-add"></i>
+            </button>
+            <button id="modes" aria-label="选择模式">
+              <i id="modeIcon" class="i i-checklist"></i><span id="mode">Plan</span
+              ><i class="i i-chevron-down"></i>
+            </button>
+            <button id="model" data-action="connect" title="选择模型">
+              <span id="modelName">连接模型</span><i class="i i-chevron-down"></i>
+            </button>
+            <div class="grow"></div>
+            <button id="go" class="icon" title="发送 (Enter)，换行 (Shift+Enter)" aria-label="发送">
+              <i class="i i-arrow-up"></i>
+            </button>
+          </div>
+        </div>
+        <div class="foot">
+          <button data-action="home"><i class="i i-list-tree"></i><span id="tasksLabel">任务</span></button>
+          <button data-action="pin"><i class="i i-book"></i>知识库</button>
+          <button id="library"><i class="i i-layers"></i>技能</button>
+          <button id="computer"><i class="i i-device-desktop"></i>电脑</button>
+        </div>
+      </div>
+      <div id="picker" hidden>
+        <div class="row pickerHead">
+          <strong id="pickerTitle"></strong>
+          <div class="grow"></div>
+          <button id="close" class="icon" aria-label="关闭"><i class="i i-close"></i></button>
+        </div>
+        <input type="search" id="search" placeholder="搜索" aria-label="筛选" />
+        <div id="choices"></div>
+      </div>
+    </div>
+    <script src="$MARKDOWN"></script>
+    <script src="$TRACK"></script>
+    <script src="$JS"></script>
+  </body>
+</html>
